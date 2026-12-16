@@ -30,6 +30,7 @@ class DocumentMaxSizeSymbolsValidationRuleTest extends TestCase
         yield [true, 10, ''];
         yield [true, 10, '123456789'];
         yield [true, 10, '1234567891'];
+        yield [true, 10, 'йцуйцуйцу'];
 
         // Invalid
         yield [false, 10, '1234567891long'];
