@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use TestAvenga\Document;
-use TestAvenga\Exceptions\TenantConfigException;
 use TestAvenga\Tenants;
 use TestAvenga\Validation\DocumentValidatorFactory;
 
@@ -18,17 +17,13 @@ $invalid2SomeDocument = new Document('test', Tenants::Some, 'missing it', []); /
 
 $validator = DocumentValidatorFactory::make();
 
-try {
-    var_dump(
-        'Valid:',
-        $validator->validate($validDocument),
-        $validator->validate($validSomeDocument),
+var_dump(
+    'Valid:',
+    $validator->validate($validDocument),
+    $validator->validate($validSomeDocument),
 
-        'Invalid:',
-        $validator->validate($invalidDocument),
-        $validator->validate($invalidSomeDocument),
-        $validator->validate($invalid2SomeDocument)
-    );
-} catch (TenantConfigException $e) {
-    var_dump('!!! ' . $e->getMessage());
-}
+    'Invalid:',
+    $validator->validate($invalidDocument),
+    $validator->validate($invalidSomeDocument),
+    $validator->validate($invalid2SomeDocument)
+);

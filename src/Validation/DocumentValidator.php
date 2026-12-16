@@ -12,12 +12,14 @@ readonly class DocumentValidator
 
     }
 
-    /**
-     * @throws TenantConfigException
-     */
     public function validate(Document $document): DocumentValidationResult
     {
-        $validationRules = $this->rulesLoader->load($document->tenantId);
+        try {
+            $validationRules = $this->rulesLoader->load($document->tenantId);
+        } catch (TenantConfigException $e) {
+            var_dump($e->getMessage()); // log?
+            return new DocumentValidationResult(false, ['Tenant config error.']);
+        }
 
         $errors = [];
 
